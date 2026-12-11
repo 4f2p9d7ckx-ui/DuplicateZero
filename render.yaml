@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: duplicatezero
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: DZ_ADMIN_EMAIL
+        value: admin@duplicatezero.local
+      - key: DZ_ADMIN_USERNAME
+        value: admin
+      - key: DZ_ADMIN_PASSWORD_HASH
+        sync: false
+      - key: DZ_ADMIN_SIGNING_KEY
+        generateValue: true
